@@ -1,0 +1,430 @@
+{
+  "site": {
+    "url": "https://abhisheksemwal.me",
+    "title": "Abhishek Semwal | Senior QA Tester",
+    "description": "Abhishek Semwal is a senior QA tester at Wipro. Explore his Salesforce, API, dashboard and AI testing work, try the Bug Lab or download his résumé.",
+    "shareDescription": "I catch bugs before your users do."
+  },
+  "person": {
+    "name": "Abhishek Semwal",
+    "role": "Senior QA Tester / Salesforce QA, Domain Lead",
+    "employer": "Wipro Limited",
+    "location": "India",
+    "email": "abhisheksemwal10@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/abhishek-semwal-3994761b5/",
+    "github": "https://github.com/Abhisemwal",
+    "resume": "Abhishek_Semwal_Resume.pdf",
+    "photoAlt": "Portrait of Abhishek Semwal in glasses, a navy blazer and a white shirt",
+    "phone": "9997299540"
+  },
+  "nav": [
+    {
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "label": "Bug Lab",
+      "href": "#bug-lab"
+    },
+    {
+      "label": "How I test",
+      "href": "#how"
+    },
+    {
+      "label": "Services",
+      "href": "#services"
+    },
+    {
+      "label": "Experience",
+      "href": "#experience"
+    }
+  ],
+  "navAction": {
+    "label": "Let’s talk",
+    "href": "#contact"
+  },
+  "hero": {
+    "headline": [
+      "I catch",
+      "bugs",
+      "before your",
+      "users do."
+    ],
+    "availability": "Available for work",
+    "text": "I’m Abhishek, a senior QA tester at Wipro. I test AI-built websites, chatbots, APIs and Salesforce.",
+    "primary": "Try the Bug Lab",
+    "secondary": "Download résumé",
+    "numbers": [
+      {
+        "icon": "checklist",
+        "value": "10,000",
+        "suffix": "+",
+        "label": "Tests run"
+      },
+      {
+        "icon": "bug",
+        "value": "1,000",
+        "suffix": "+",
+        "label": "Bugs found"
+      },
+      {
+        "icon": "chart",
+        "value": "30",
+        "suffix": "%",
+        "label": "Fewer bugs in production"
+      },
+      {
+        "icon": "award",
+        "value": "5.5",
+        "suffix": "",
+        "label": "Years of experience"
+      }
+    ],
+    "scenes": [
+      {
+        "clip": "bug-found",
+        "title": "Catch the bug",
+        "intro": "Heads up!",
+        "hit": "Bug found!",
+        "caption": "I catch bugs before they reach customers.",
+        "pose": 0.5,
+        "targets": [
+          {
+            "id": "insect",
+            "beat": 0.5,
+            "call": "Bug found!",
+            "effect": "POW!",
+            "caption": "The menu links overlap.",
+            "prompt": "Heads up!"
+          },
+          {
+            "id": "missing",
+            "beat": 0.7,
+            "call": "Dead link!",
+            "effect": "BAM!",
+            "caption": "The Help link leads to a 404 page.",
+            "prompt": "Help link…"
+          },
+          {
+            "id": "alert",
+            "beat": 0.93,
+            "call": "No email!",
+            "effect": "POP!",
+            "caption": "The form says “Sent” but nothing arrives.",
+            "prompt": "Sent?"
+          },
+          {
+            "id": "duplicate",
+            "beat": 1.17,
+            "call": "Two orders?!",
+            "effect": "WHAM!",
+            "caption": "I clicked once and got two orders.",
+            "prompt": "One click…"
+          }
+        ],
+        "alternates": [
+          {
+            "id": "server",
+            "prompt": "Load page…",
+            "call": "Server error!",
+            "effect": "BAM!",
+            "caption": "The checkout page returns a 500 error."
+          },
+          {
+            "id": "timeout",
+            "prompt": "Still waiting…",
+            "call": "Timed out!",
+            "effect": "POW!",
+            "caption": "The payment screen keeps loading."
+          },
+          {
+            "id": "image-error",
+            "prompt": "Open photo…",
+            "call": "No image!",
+            "effect": "POP!",
+            "caption": "The product photo won’t load."
+          }
+        ]
+      },
+      {
+        "clip": "facepalm",
+        "title": "Check the impact",
+        "intro": "Wait…",
+        "hit": "Charged twice?!",
+        "caption": "The customer was charged twice.",
+        "pose": 1.2,
+        "beats": [
+          0.81
+        ]
+      },
+      {
+        "clip": "boxing",
+        "title": "Reproduce it",
+        "intro": "Try again…",
+        "hit": "There it is!",
+        "caption": "I can repeat it on a slow connection.",
+        "pose": 1.67,
+        "beats": [
+          1.67,
+          4.33,
+          6.67,
+          8
+        ]
+      },
+      {
+        "clip": "inspect",
+        "title": "Retest the fix",
+        "intro": "Retest…",
+        "hit": "One order!",
+        "caption": "I test the fix on the same slow connection.",
+        "pose": 1.02,
+        "beats": [
+          1.4
+        ]
+      },
+      {
+        "clip": "cheering",
+        "title": "Verify the fix",
+        "intro": "Check payment…",
+        "hit": "Tests passed!",
+        "caption": "One order, one charge, one receipt.",
+        "pose": 4.24,
+        "beats": [
+          3.13,
+          4.27,
+          5.07
+        ]
+      }
+    ]
+  },
+  "demo": {
+    "headline": "The Bug Lab",
+    "text": "Find five bugs in this sample shop.",
+    "play": "Run all tests",
+    "stop": "Stop",
+    "again": "Run again",
+    "states": {
+      "waiting": "Not tested",
+      "found": "Found",
+      "fixed": "Fixed"
+    },
+    "bugs": [
+      {
+        "name": "Order missing",
+        "text": "The shop says “Sent” but saved no order.",
+        "fixed": "The order is saved before you see “Sent”."
+      },
+      {
+        "name": "Duplicate order",
+        "text": "One click added the same lamp twice.",
+        "fixed": "One click creates just one order."
+      },
+      {
+        "name": "Private order exposed",
+        "text": "The chair belongs to another customer.",
+        "fixed": "You can only see your own orders."
+      },
+      {
+        "name": "Wrong chatbot answer",
+        "text": "The bot invented a return that never happened.",
+        "fixed": "The bot shows how to return the lamp."
+      },
+      {
+        "name": "Overlapping links",
+        "text": "Customers can’t tell which link to click.",
+        "fixed": "Each menu link has room to be tapped."
+      }
+    ],
+    "shop": {
+      "name": "Sample shop",
+      "nav": [
+        "Shop",
+        "Orders",
+        "Help"
+      ],
+      "product": "Desk lamp",
+      "price": "₹1,200",
+      "email": "sam@example.com",
+      "button": "Place order",
+      "sent": {
+        "broken": "Sent. 0 orders saved.",
+        "fixed": "Sent. 1 order saved."
+      },
+      "question": "Can I return the lamp?",
+      "answer": {
+        "broken": "You returned it yesterday.",
+        "fixed": "Yes. Open Help for return steps."
+      },
+      "orders": "Your orders",
+      "other": "Alex’s office chair",
+      "bug": "Bug",
+      "status": "bugs fixed",
+      "ready": "All 5 bugs fixed!"
+    },
+    "hint": "Hover or tap to see the shop through my eyes."
+  },
+  "how": {
+    "headline": "How I test",
+    "steps": [
+      {
+        "name": "Define what should happen",
+        "text": "I agree on the expected result with the team and identify what could hurt customers most."
+      },
+      {
+        "name": "Test real scenarios",
+        "text": "I try everyday tasks, invalid inputs and interrupted requests across user roles."
+      },
+      {
+        "name": "Show the impact",
+        "text": "I share steps, evidence and business impact so developers can reproduce and prioritise the issue."
+      },
+      {
+        "name": "Verify the fix",
+        "text": "I repeat the failed test and check related features before recommending a release."
+      }
+    ],
+    "promise": "I take responsibility for product quality.",
+    "report": {
+      "label": "Example bug report",
+      "platform": "Salesforce QA",
+      "tag": "High priority",
+      "name": "One closed deal creates two tasks",
+      "stepsTitle": "Steps to reproduce",
+      "steps": [
+        "Mark an opportunity as “Closed Won”.",
+        "Edit its description and save again.",
+        "Open the account’s follow-up tasks."
+      ],
+      "whyTitle": "Actual result",
+      "why": "A Salesforce Flow creates a second task. Two reps could call the same customer.",
+      "expected": "The flow should create one task when the deal first closes. Later edits should leave that task unchanged."
+    },
+    "eyebrow": "My expertise",
+    "commitment": "I track each issue from discovery to retest and make any remaining risks clear before launch."
+  },
+  "services": {
+    "headline": "What I can test for you",
+    "ask": "Ask about this",
+    "items": [
+      {
+        "name": "Websites built with AI",
+        "text": "I check that forms and orders work, and that private information stays private.",
+        "icon": "web"
+      },
+      {
+        "name": "Chatbots and AI features",
+        "text": "I test answers against source data and flag made-up claims, missing context and misleading summaries.",
+        "icon": "chat"
+      },
+      {
+        "name": "Salesforce",
+        "text": "I check that customer details, prices and permissions are right.",
+        "icon": "cloud"
+      },
+      {
+        "name": "API testing",
+        "text": "I use Postman and SoapUI to check responses, permissions and what happens when a request fails or is retried.",
+        "icon": "api"
+      },
+      {
+        "name": "Dashboard testing",
+        "text": "I compare charts and totals with source records, then check filters, date ranges and who can see the data.",
+        "icon": "dashboard"
+      },
+      {
+        "name": "Regression testing",
+        "text": "I repeat critical tasks after each update to catch changes that break features people rely on.",
+        "icon": "checklist"
+      }
+    ]
+  },
+  "experience": {
+    "headline": "My experience",
+    "projectsTitle": "Projects I’ve tested",
+    "job": {
+      "name": "Wipro",
+      "field": "Senior QA Tester / Salesforce QA, Domain Lead. August 2021 to present",
+      "text": "I lead Salesforce testing and mentor junior testers. Our team cut production bugs by 30% and completed several launches without critical issues."
+    },
+    "projects": [
+      {
+        "name": "Hibu",
+        "field": "Sales AI and CRM platform, digital marketing",
+        "text": "I tested the inbox small businesses use to answer customers, its AI features and Salesforce."
+      },
+      {
+        "name": "TDS System",
+        "field": "US healthcare",
+        "text": "I checked tax records and how the system handled them."
+      },
+      {
+        "name": "Intel VLSI testing",
+        "field": "Computer chips",
+        "text": "I tested chips and graphics cards to check that they worked as they should."
+      }
+    ]
+  },
+  "hiring": {
+    "headline": "Hiring for your team?",
+    "text": "I’m looking for a job in Salesforce QA, API testing or manual testing.",
+    "primary": "Download résumé",
+    "secondary": "Ask me about a job",
+    "list": [
+      {
+        "name": "Salesforce",
+        "text": "Sales Cloud, Service Cloud, CPQ, SOQL"
+      },
+      {
+        "name": "APIs",
+        "text": "Postman, SoapUI, REST, SOAP"
+      },
+      {
+        "name": "AI",
+        "text": "AutoGen, OpenAI APIs, agentic AI"
+      },
+      {
+        "name": "Testing",
+        "text": "Manual, functional, regression, smoke, system, UAT"
+      },
+      {
+        "name": "Automation",
+        "text": "Selenium WebDriver, Java"
+      },
+      {
+        "name": "Data",
+        "text": "SQL, MongoDB"
+      },
+      {
+        "name": "Planning",
+        "text": "Jira, Azure DevOps, Agile Scrum"
+      },
+      {
+        "name": "Education",
+        "text": [
+          "M.Tech in Software Systems, BITS Pilani (WILP), 2021 to 2025, CGPA 7.3 / 10",
+          "Bachelor of Computer Applications (BCA), Uttaranchal University, 2018 to 2021, CGPA 7.9 / 10"
+        ]
+      }
+    ],
+    "schools": [
+      "BITS Pilani (WILP)",
+      "Uttaranchal University"
+    ]
+  },
+  "contact": {
+    "headline": "What do you need tested?",
+    "text": "Send me a link and I’ll tell you how I’d test it. You don’t need any technical words.",
+    "form": {
+      "topic": "I need help with",
+      "role": "A job on my team",
+      "other": "Something else",
+      "name": "Your name",
+      "link": "Link to your website (optional)",
+      "message": "Message (optional)",
+      "send": "Write the email",
+      "note": "This opens your email app with the message filled in."
+    },
+    "copy": "Copy email",
+    "copied": "Copied"
+  }
+}
