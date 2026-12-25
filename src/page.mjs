@@ -138,15 +138,6 @@ ${base ? `<meta property="og:url" content="${esc(base)}">\n<link rel="canonical"
         ${targets}
         <div class="speech"><span>${esc(first.hit)}</span></div>
       </div>
-      <div class="transport" hidden>
-        <button type="button" id="replay" aria-label="Replay punches" title="Replay punches" hidden>${icon('replay')}</button>
-        <button type="button" aria-label="Previous action" data-step="-1">${icon('prev')}</button>
-        <div class="scene-index" role="group" aria-label="Choose a QA action">
-          ${each(hero.scenes,(scene,i)=>`<button type="button" data-poster="images/${esc(scene.clip)}.webp" aria-label="${esc(scene.title)}" title="${esc(scene.title)}" aria-pressed="${i===0}"></button>`)}
-        </div>
-        <button type="button" aria-label="Next action" data-step="1">${icon('next')}</button>
-        <button type="button" id="playback" aria-label="Pause animation" hidden>${icon('pause')}${icon('play')}</button>
-      </div>
       <p class="caption" aria-live="off" aria-atomic="true" hidden></p>
     </div>
   </section>

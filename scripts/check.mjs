@@ -17,6 +17,7 @@ for(const [,url] of (await load('styles.css')).toString().matchAll(/url\("([^"]+
 for(const file of ['three.module.min.js','three.core.min.js','loaders/GLTFLoader.js','utils/BufferGeometryUtils.js']) {
   await load('vendor/three/'+file);
 }
+assert.doesNotMatch(html.slice(html.indexOf('class="story"'),html.indexOf('class="stats"')), /<button\b/);
 assert(!html.includes('undefined'));
 assert((await load(content.person.resume)).toString('ascii',0,5)==='%PDF-');
 const model=await load('qa.glb');

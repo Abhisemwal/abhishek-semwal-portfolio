@@ -18,7 +18,7 @@ The preview runs at http://127.0.0.1:4321 by default. Restart it after editing t
 ## Change content and interactions
 
 - Edit text, professional details, services, contacts, scene captions and impact times in `content/content.json`.
-- The opening sequence loops the four punches in `bug-found.glb` across two rounds with seven different defect graphics. The arrows and dots show the other actions. `src/punches.js` maps the presentation time to the clip's animation time. `src/stage.js` projects each knuckle onto the graphic at contact. The falling icons and their fragments are in `src/targets.mjs`.
+- The opening sequence loops the four punches in `bug-found.glb` across two rounds with seven different defect graphics. The remaining four actions follow automatically before the sequence repeats. `src/punches.js` maps the presentation time to the clip's animation time. `src/stage.js` projects each knuckle onto the graphic at contact. The falling icons and their fragments are in `src/targets.mjs`.
 - The other moves use `facepalm.glb`, `boxing.glb` (boxing footwork), `inspect.glb` (a backflip) and `cheering.glb`. The source filenames are retained for compatibility.
 - `scripts/avatar.mjs` combines the five clips with a single copy of the shared character. Replacements require the same skeleton. The stills in `public/images` use the matching clip names.
 - Edit the page template in `src/page.mjs`, graphics in `src/art.mjs`, colors and layout in `src/styles.css`, and the sample shop and contact form in `src/main.js`.
@@ -34,6 +34,6 @@ Set `site.url` in the content file once a public address is chosen, then rebuild
 
 ## Accessibility and credits
 
-The animation has pause, replay and scene controls. Reduced-motion preferences start the avatar paused. Browsers without WebGL 2 use still poses. The original avatar exports, portrait, résumé and portfolio information were supplied for this project.
+The animation starts automatically without visible controls. Reduced-motion preferences start the avatar paused. Browsers without WebGL 2 use still poses. The original avatar exports, portrait, résumé and portfolio information were supplied for this project.
 
 Three.js r180, GLTFLoader and BufferGeometryUtils are bundled under the MIT license in `public/vendor/three/LICENSE`. Rethink Sans is covered by `public/fonts/OFL.txt`. Permanent Marker is covered by `public/fonts/marker/LICENSE`.

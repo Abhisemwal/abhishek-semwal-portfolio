@@ -4,15 +4,11 @@ const story = document.querySelector('.story');
 const scenes = JSON.parse(story.dataset.scenes);
 const scene = story.querySelector('.scene');
 const frame = story.querySelector('.avatar-frame');
-const dots = [...story.querySelectorAll('.scene-index button')];
 const caption = story.querySelector('.caption');
 const speech = story.querySelector('.speech span');
-const playback = story.querySelector('#playback');
-const replay = story.querySelector('#replay');
 const poster = story.querySelector('.poster');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const wide = matchMedia('(min-width: 66rem)');
-const transport = story.querySelector('.transport');
 const lab = document.querySelector('.lab-actor');
 const sequence = punches(scene, scenes[0], caption, speech);
 const clamp = n => Math.min(1, Math.max(0,n));
@@ -21,14 +17,11 @@ let lap = 0;
 let playing = !motion.matches;
 let player;
 
-function show(index, manual = false) {
+function show(index) {
   lap = 0;
   selected = (index + scenes.length) % scenes.length;
   const current = scenes[selected];
-  dots.forEach((dot, i) => dot.setAttribute('aria-pressed', i === selected));
-  caption.setAttribute('aria-live', manual ? 'polite' : 'off');
   caption.textContent = current.caption;
-  if (!poster.hidden) poster.src = dots[selected].dataset.poster;
   speech.textContent = current.hit;
   scene.dataset.clip = current.clip;
   scene.classList.remove('impact','punching');
@@ -37,23 +30,10 @@ function show(index, manual = false) {
 
 function setPlaying(value) {
   playing = value;
-  playback.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
   story.classList.toggle('paused', !playing);
   player?.sync();
 }
 
-dots.forEach((dot, i) => dot.addEventListener('click', () => show(i, true)));
-story.querySelectorAll('[data-step]').forEach(button => {
-  button.addEventListener('click', () => show(selected + Number(button.dataset.step), true));
-});
-playback.addEventListener('click', () => setPlaying(!playing));
-replay.addEventListener('click', () => {
-  setPlaying(true);
-  show(0,true);
-});
-transport.addEventListener('click', () => {
-  if (wide.matches && scrollY > 20) window.scrollTo({top:0,behavior:'instant'});
-});
 motion.addEventListener('change', () => {
   setPlaying(!motion.matches);
   show(selected);
@@ -61,7 +41,6 @@ motion.addEventListener('change', () => {
 });
 show(0);
 setPlaying(playing);
-story.querySelector('.transport').hidden = false;
 caption.hidden = false;
 
 // Orthographic framing in meters: height, center X/Y, yaw, playback rate.
@@ -232,7 +211,7 @@ async function createPlayer() {
       else {
         elapsed += dt*speed;
         if (elapsed >= (current.targets ? sequence.duration : action.getClip().duration)) {
-          if (current.targets) {
+          if (current.targets && lap === 0) {
             lap++;
             select(current);
           } else show(selected+1);
@@ -270,7 +249,6 @@ async function createPlayer() {
     frame.style.transform = `translate3d(${left}px,${top}px,0) scale(${scale})`;
     scene.style.transform = t < .34 ? `translate(${left-rect.left}px,${top-rect.top}px) scale(${scale})` : '';
     story.style.setProperty('--fade',1-clamp(t*3));
-    transport.inert = t >= .33;
     dock(t > .33);
   }
   function layout() {
@@ -287,7 +265,6 @@ async function createPlayer() {
       frame.removeAttribute('style');
       scene.style.removeProperty('transform');
       story.style.removeProperty('--fade');
-      transport.inert = false;
       dock(inLab);
     }
     renderer.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -317,9 +294,12 @@ async function createPlayer() {
   canvas.addEventListener('webglcontextlost', () => {
     lost = true;
     sync();
-    poster.src = dots[selected].dataset.poster;
+    if (poster.src.startsWith('data:')) {
+      speech.textContent = scenes[0].hit;
+      caption.textContent = scenes[0].caption;
+    } else poster.src = new URL(scenes[selected].clip + '.webp', poster.src).href;
     poster.hidden = false;
-    canvas.hidden = playback.hidden = replay.hidden = true;
+    canvas.hidden = true;
     scene.classList.remove('punching');
     layout();
   });
@@ -329,7 +309,7 @@ async function createPlayer() {
     reveal();
   });
   function reveal() {
-    canvas.hidden = playback.hidden = replay.hidden = false;
+    canvas.hidden = false;
     poster.hidden = true;
     layout();
   }
